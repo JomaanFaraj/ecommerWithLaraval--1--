@@ -30,9 +30,10 @@ class ProductController extends Controller
      */
     public function create(): View
     {
-        $categories = Category::orderBy('name')->get();
-
-        return view('admin.products.create', compact('categories'));
+        return view('admin.products.create', [
+            'categories' => Category::orderBy('name')->get(),
+            'product' => new Product(['is_active' => true]),
+        ]);
     }
 
     /**
