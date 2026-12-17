@@ -20,14 +20,14 @@ class ProductImageFactory extends Factory
     {
         return [
             'product_id' => Product::factory(),
-            'path' => 'products/' . fake()->uuid() . '.jpg',
+            'path' => 'products/'.fake()->uuid().'.jpg',
             'is_primary' => false,
         ];
     }
 
     public function primary(): static
     {
-        return $this->state(fn(array $attributes) => [
+        return $this->state(fn (array $attributes) => [
             'is_primary' => true,
         ]);
     }

@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('product_id')
-                  ->constrained()
-                  ->cascadeOnDelete();
+                ->constrained()
+                ->cascadeOnDelete();
 
             $table->string('path');
 
