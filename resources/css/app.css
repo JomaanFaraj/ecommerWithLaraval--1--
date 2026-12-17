@@ -1,3 +1,53 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import '@fontsource-variable/cairo';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@plugin '@tailwindcss/forms';
+
+@theme {
+    --font-sans: 'Cairo Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-200: #c7d2fe;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+}
+@layer base {
+    body {
+        @apply bg-slate-50 font-sans text-slate-800 antialiased;
+        line-height: 1.7; /* الخط العربي يحتاج مسافة أسطر أكبر */
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    /* الأزرار */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition duration-200 focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-sm { @apply px-3 py-2 text-xs; }
+    .btn-primary { @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus-visible:ring-brand-200; }
+    .btn-secondary { @apply border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus-visible:ring-slate-100; }
+    .btn-danger { @apply bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-200; }
+
+    /* النماذج */
+    .label { @apply mb-2 block text-sm font-bold text-slate-700; }
+    .input {
+        @apply w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-100;
+    }
+    .input-error { @apply border-red-400 focus:border-red-500 focus:ring-red-100; }
+    .field-error { @apply mt-2 text-sm font-medium text-red-600; }
+    .field-hint { @apply mt-2 text-xs text-slate-400; }
+
+    /* بطاقات */
+    .card { @apply rounded-2xl border border-slate-100 bg-white shadow-sm; }
+}
