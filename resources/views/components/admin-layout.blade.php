@@ -55,7 +55,7 @@
                 <p class="truncate text-xs text-slate-400" dir="ltr">{{ auth()->user()->email }}</p>
 
                 <div class="mt-3 flex gap-2">
-                    <a href="{{ url('/') }}" class="btn btn-secondary btn-sm flex-1">المتجر</a>
+                    <a href="{{ route('shop.index') }}" class="btn btn-secondary btn-sm flex-1">المتجر</a>
                     <form method="POST" action="{{ route('logout') }}" class="flex-1">
                         @csrf
                         <button type="submit" class="btn btn-secondary btn-sm w-full">خروج</button>
