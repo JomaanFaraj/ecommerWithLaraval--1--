@@ -62,9 +62,11 @@
                 {{-- الحساب (شاشات كبيرة) --}}
                 <div class="hidden items-center gap-2 md:flex">
                     @auth
+                        <a href="{{ route('orders.index') }}" class="btn btn-secondary btn-sm">طلباتي</a>
                         @if (auth()->user()->isAdmin())
                             <a href="{{ route('admin.products.index') }}" class="btn btn-secondary btn-sm">لوحة الإدارة</a>
                         @endif
+
                         <span class="px-2 text-sm font-bold text-slate-700">{{ auth()->user()->name }}</span>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
@@ -97,6 +99,7 @@
             <div class="flex flex-col gap-2">
                 @auth
                     <p class="px-1 text-sm font-bold text-slate-700">{{ auth()->user()->name }}</p>
+                    <a href="{{ route('orders.index') }}" class="btn btn-secondary">طلباتي</a>
                     @if (auth()->user()->isAdmin())
                         <a href="{{ route('admin.products.index') }}" class="btn btn-secondary">لوحة الإدارة</a>
                     @endif

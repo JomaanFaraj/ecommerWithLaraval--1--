@@ -27,11 +27,11 @@
 
                     <div class="card flex gap-4 p-4">
                         <a href="{{ route('shop.show', $product) }}"
-                           class="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                            class="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-100">
                             @if ($product->primaryImage)
                                 <img src="{{ asset('storage/' . $product->primaryImage->path) }}"
-                                     alt="{{ $product->name }}" class="h-full w-full object-cover"
-                                     onerror="this.hidden = true">
+                                    alt="{{ $product->name }}" class="h-full w-full object-cover"
+                                    onerror="this.hidden = true">
                             @endif
                         </a>
 
@@ -39,7 +39,7 @@
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
                                     <a href="{{ route('shop.show', $product) }}"
-                                       class="line-clamp-2 font-bold text-slate-900 transition hover:text-brand-600">
+                                        class="line-clamp-2 font-bold text-slate-900 transition hover:text-brand-600">
                                         {{ $product->name }}
                                     </a>
                                     <p class="mt-1 text-sm text-slate-500">
@@ -48,14 +48,14 @@
                                 </div>
 
                                 <form action="{{ route('cart.destroy', $item) }}" method="POST"
-                                      onsubmit="return confirm('حذف هذا المنتج من السلة؟')">
+                                    onsubmit="return confirm('حذف هذا المنتج من السلة؟')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" title="حذف"
-                                            class="rounded-lg bg-red-50 p-2 text-red-600 transition hover:bg-red-100">
+                                        class="rounded-lg bg-red-50 p-2 text-red-600 transition hover:bg-red-100">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                  d="M19 7l-.9 12.1A2 2 0 0116.1 21H7.9a2 2 0 01-2-1.9L5 7m4 0V4a1 1 0 011-1h4a1 1 0 011 1v3m-9 0h14M10 11v6m4-6v6"/>
+                                                d="M19 7l-.9 12.1A2 2 0 0116.1 21H7.9a2 2 0 01-2-1.9L5 7m4 0V4a1 1 0 011-1h4a1 1 0 011 1v3m-9 0h14M10 11v6m4-6v6" />
                                         </svg>
                                     </button>
                                 </form>
@@ -63,18 +63,19 @@
 
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <form action="{{ route('cart.update', $item) }}" method="POST"
-                                      class="flex items-center gap-2">
+                                    class="flex items-center gap-2">
                                     @csrf
                                     @method('PATCH')
-                                    <input type="number" name="quantity" value="{{ $item->quantity }}"
-                                           min="0" max="{{ min($product->stock, 99) }}" dir="ltr"
-                                           class="input w-20 py-2" aria-label="الكمية">
+                                    <input type="number" name="quantity" value="{{ $item->quantity }}" min="0"
+                                        max="{{ min($product->stock, 99) }}" dir="ltr" class="input w-20 py-2"
+                                        aria-label="الكمية">
                                     <button type="submit" class="btn btn-secondary btn-sm">تحديث</button>
                                 </form>
 
                                 <p class="font-extrabold text-slate-900">
                                     {{ number_format($lineTotal, 2) }}
-                                    <span class="text-xs font-medium text-slate-400">{{ config('app.currency') }}</span>
+                                    <span
+                                        class="text-xs font-medium text-slate-400">{{ config('app.currency') }}</span>
                                 </p>
                             </div>
                         </div>
@@ -101,8 +102,7 @@
                     </div>
 
                     {{-- نفعّله في مرحلة الطلبات --}}
-                    <button type="button" class="btn btn-primary w-full" disabled>إتمام الطلب (قريباً)</button>
-
+                    <a href="{{ route('checkout.create') }}" class="btn btn-primary w-full">إتمام الطلب</a>
                     <a href="{{ route('shop.index') }}" class="btn btn-secondary w-full">متابعة التسوق</a>
                 </div>
             </div>
