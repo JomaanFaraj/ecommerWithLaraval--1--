@@ -3,10 +3,12 @@
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
+// shop
 Route::get('/', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/products/{product:slug}', [ShopController::class, 'show'])->name('shop.show');
 
@@ -14,12 +16,21 @@ Route::get('/dashboard', fn () => redirect()->route('shop.index'))
     ->middleware('auth')
     ->name('dashboard');
 
+// Cart
+Route::middleware('auth')->prefix('cart')->name('cart.')->group(function () {
+    Route::get('/', [CartController::class, 'index'])->name('index');
+    Route::post('/products/{product}', [CartController::class, 'store'])->name('store');
+    Route::patch('/items/{item}', [CartController::class, 'update'])->name('update');
+    Route::delete('/items/{item}', [CartController::class, 'destroy'])->name('destroy');
+});
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// admin
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')

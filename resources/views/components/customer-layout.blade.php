@@ -2,6 +2,7 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +10,7 @@
     <title>{{ $title ? $title . ' | ' : '' }}{{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body class="flex min-h-screen flex-col">
 
     {{-- ===== Navbar ===== --}}
@@ -16,7 +18,8 @@
         <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
 
             {{-- الشعار --}}
-            <a href="{{ route('shop.index') }}" class="flex shrink-0 items-center gap-2 text-xl font-extrabold text-slate-900">
+            <a href="{{ route('shop.index') }}"
+                class="flex shrink-0 items-center gap-2 text-xl font-extrabold text-slate-900">
                 <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white">
                     {{ mb_substr(config('app.name'), 0, 1) }}
                 </span>
@@ -26,14 +29,15 @@
             {{-- البحث (يظهر على الشاشات المتوسطة فما فوق) --}}
             <form action="{{ route('shop.index') }}" method="GET" class="hidden flex-1 md:block md:max-w-md">
                 <div class="relative">
-                    <input type="search" name="q" value="{{ request('q') }}"
-                           placeholder="ابحث عن منتج..."
-                           class="input py-2 pe-4 ps-10">
-                    <svg class="pointer-events-none absolute start-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
-                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-                    </svg>
+                    <input type="search" name="q" value="{{ request('q') }}" placeholder="ابحث عن منتج..."
+                        class="input py-2 pe-4 ps-11">
+                    <button type="submit" aria-label="بحث"
+                        class="absolute start-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-slate-400 transition hover:bg-brand-50 hover:text-brand-600">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                        </svg>
+                    </button>
                 </div>
             </form>
 
@@ -43,7 +47,7 @@
                 <a href="#" class="btn btn-secondary btn-sm relative" aria-label="السلة">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                              d="M3 3h2l2.5 12h10L21 7H6M10 20a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z"/>
+                            d="M3 3h2l2.5 12h10L21 7H6M10 20a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z" />
                     </svg>
                     <span class="hidden sm:inline">السلة</span>
                 </a>
@@ -66,9 +70,11 @@
                 </div>
 
                 {{-- زر القائمة (جوال) --}}
-                <button type="button" @click="open = !open" aria-label="القائمة" class="btn btn-secondary btn-sm md:hidden">
+                <button type="button" @click="open = !open" aria-label="القائمة"
+                    class="btn btn-secondary btn-sm md:hidden">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
             </div>
@@ -77,7 +83,8 @@
         {{-- قائمة الجوال --}}
         <div x-show="open" x-cloak x-transition class="border-t border-slate-100 bg-white p-4 md:hidden">
             <form action="{{ route('shop.index') }}" method="GET" class="mb-4">
-                <input type="search" name="q" value="{{ request('q') }}" placeholder="ابحث عن منتج..." class="input py-2">
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="ابحث عن منتج..."
+                    class="input py-2">
             </form>
 
             <div class="flex flex-col gap-2">
@@ -106,11 +113,13 @@
 
     {{-- ===== Footer ===== --}}
     <footer class="border-t border-slate-200 bg-white">
-        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+        <div
+            class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8">
             <p class="font-bold text-slate-800">{{ config('app.name') }}</p>
             <p>© {{ date('Y') }} {{ config('app.name') }}. جميع الحقوق محفوظة.</p>
         </div>
     </footer>
 
 </body>
+
 </html>
