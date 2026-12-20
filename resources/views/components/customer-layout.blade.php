@@ -43,13 +43,20 @@
 
             <div class="ms-auto flex items-center gap-2">
 
-                {{-- السلة: نفعّلها في مرحلة السلة --}}
-                <a href="#" class="btn btn-secondary btn-sm relative" aria-label="السلة">
+                {{-- السلة:  --}}
+                <a href="{{ route('cart.index') }}" class="btn btn-secondary btn-sm relative" aria-label="السلة">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                             d="M3 3h2l2.5 12h10L21 7H6M10 20a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z" />
                     </svg>
                     <span class="hidden sm:inline">السلة</span>
+
+                    @if ($cartCount > 0)
+                        <span
+                            class="absolute -top-2 -end-2 grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1 text-[11px] font-bold text-white">
+                            {{ $cartCount > 99 ? '99+' : $cartCount }}
+                        </span>
+                    @endif
                 </a>
 
                 {{-- الحساب (شاشات كبيرة) --}}
