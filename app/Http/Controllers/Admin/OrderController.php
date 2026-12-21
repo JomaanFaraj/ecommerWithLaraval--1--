@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Services\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class OrderController extends Controller
@@ -49,6 +50,7 @@ class OrderController extends Controller
 
     public function updateStatus(UpdateOrderStatusRequest $request, Order $order): RedirectResponse
     {
+        Gate::authorize('update', $order);
         $this->orders->changeStatus($order, OrderStatus::from($request->validated('status')));
 
         return back()->with('success', 'تم تحديث حالة الطلب.');
