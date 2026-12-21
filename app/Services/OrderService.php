@@ -97,4 +97,39 @@ class OrderService
 
         return $number;
     }
+
+    public function changeStatus(Order $order, OrderStatus $next): Order
+    {
+        return DB::transaction(function () use ($order, $next) {
+            // نقرأ الصف من جديد مع القفل: الحالة الحقيقية الآن
+            $locked = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
+
+            if (! $locked->status->canTransitionTo($next)) {
+                throw ValidationException::withMessages([
+                    'status' => "لا يمكن تحويل الطلب من «{$locked->status->label()}» إلى «{$next->label()}».",
+                ]);
+            }
+
+            if ($next === OrderStatus::Cancelled && $locked->status->restoresStockOnCancel()) {
+                $this->restoreStock($locked);
+            }
+
+            $locked->update(['status' => $next]);
+
+            return $locked;
+        });
+    }
+
+    private function restoreStock(Order $order): void
+    {
+        $items = $order->items()->whereNotNull('product_id')->get();
+
+        // ترتيب ثابت لتجنب التعطل المتبادل، كما فعلنا في الشراء
+        foreach ($items->sortBy('product_id') as $item) {
+            Product::whereKey($item->product_id)
+                ->lockForUpdate()
+                ->first()
+                ?->increment('stock', $item->quantity);
+        }
+    }
 }

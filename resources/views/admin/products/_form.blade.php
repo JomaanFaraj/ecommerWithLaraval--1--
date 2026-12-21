@@ -159,7 +159,7 @@
             <span class="text-xs text-slate-400">يمكنك الإضافة على دفعات</span>
         </label>
         <input type="file" id="picker" multiple accept="image/png,image/jpeg,image/webp"
-               @change="add($event)" style="display:none" required>
+               @change="add($event)" style="display:none" >
 
         <p class="field-hint">
             <span x-text="files.length"></span> / <span x-text="max"></span> صور

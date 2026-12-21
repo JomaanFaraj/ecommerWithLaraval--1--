@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\CartController;
@@ -50,6 +51,9 @@ Route::middleware(['auth', 'admin'])
             ->name('product-images.destroy');
         Route::patch('product-images/{image}/primary', [ProductImageController::class, 'makePrimary'])
             ->name('product-images.primary');
+        Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
+        Route::get('orders/{order:number}', [AdminOrderController::class, 'show'])->name('orders.show');
+        Route::patch('orders/{order:number}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
     });
 
 require __DIR__.'/auth.php';
