@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ShopController;
@@ -25,6 +26,14 @@ Route::middleware('auth')->prefix('cart')->name('cart.')->group(function () {
     Route::post('/products/{product}', [CartController::class, 'store'])->name('store');
     Route::patch('/items/{item}', [CartController::class, 'update'])->name('update');
     Route::delete('/items/{item}', [CartController::class, 'destroy'])->name('destroy');
+});
+
+// notifications
+
+Route::middleware('auth')->prefix('notifications')->name('notifications.')->group(function () {
+    Route::get('/', [NotificationController::class, 'index'])->name('index');
+    Route::post('/read-all', [NotificationController::class, 'readAll'])->name('read-all');
+    Route::post('/{id}/read', [NotificationController::class, 'read'])->name('read');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
