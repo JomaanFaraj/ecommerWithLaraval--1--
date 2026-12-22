@@ -2,8 +2,11 @@
 
 namespace App\Enums;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 enum OrderStatus: string
 {
+    use HasFactory;
     case Pending = 'pending';
     case Processing = 'processing';
     case Shipped = 'shipped';
