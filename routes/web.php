@@ -27,7 +27,7 @@ Route::middleware('auth')->prefix('cart')->name('cart.')->group(function () {
     Route::delete('/items/{item}', [CartController::class, 'destroy'])->name('destroy');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');

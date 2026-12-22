@@ -100,4 +100,24 @@ class OrderFlowTest extends TestCase
             ->get(route('orders.show', $order))
             ->assertForbidden();
     }
+
+    public function test_unverified_user_cannot_checkout(): void
+    {
+        $user = User::factory()->unverified()->create();
+
+        $this->actingAs($user)
+            ->get(route('checkout.create'))
+            ->assertRedirect(route('verification.notice'));
+    }
+
+    public function test_verified_user_can_open_checkout(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->create(['stock' => 5, 'is_active' => true]);
+        app(CartService::class)->add($user, $product, 1);
+
+        $this->actingAs($user)
+            ->get(route('checkout.create'))
+            ->assertOk();
+    }
 }

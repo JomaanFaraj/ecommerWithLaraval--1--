@@ -7,6 +7,7 @@ use App\Events\OrderPlaced;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
+use App\Notifications\OrderStatusChanged;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -89,7 +90,6 @@ class OrderService
             OrderPlaced::dispatch($order);
 
             return $order;
-
         });
     }
 
@@ -104,8 +104,7 @@ class OrderService
 
     public function changeStatus(Order $order, OrderStatus $next): Order
     {
-        return DB::transaction(function () use ($order, $next) {
-            // نقرأ الصف من جديد مع القفل: الحالة الحقيقية الآن
+        $locked = DB::transaction(function () use ($order, $next) {
             $locked = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
 
             if (! $locked->status->canTransitionTo($next)) {
@@ -122,6 +121,11 @@ class OrderService
 
             return $locked;
         });
+
+        // خارج الـ transaction: بعد نجاحها فقط
+        $locked->user->notify(new OrderStatusChanged($locked, $next));
+
+        return $locked;
     }
 
     private function restoreStock(Order $order): void
