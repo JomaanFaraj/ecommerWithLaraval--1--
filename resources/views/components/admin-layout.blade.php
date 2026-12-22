@@ -22,7 +22,7 @@
         <aside :class="open ? 'translate-x-0' : 'translate-x-full'"
             class="fixed inset-y-0 start-0 z-50 flex w-64 shrink-0 flex-col border-e border-slate-200 bg-white transition-transform duration-300 lg:static lg:translate-x-0">
 
-            <a href="{{ route('admin.categories.index') }}"
+            <a href="{{ route('admin.dashboard') }}"
                 class="flex h-16 items-center gap-3 border-b border-slate-100 px-6 text-lg font-extrabold text-slate-900">
                 <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white">
                     {{ mb_substr(config('app.name'), 0, 1) }}
@@ -32,7 +32,9 @@
 
             <nav class="flex-1 space-y-1 overflow-y-auto p-4">
                 <p class="px-4 pb-2 text-xs font-bold text-slate-400">الإدارة</p>
-
+                <x-admin-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
+                    الرئيسية
+                </x-admin-nav-link>
                 <x-admin-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"

@@ -10,15 +10,22 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\Admin\DashboardController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Models\User;
 
 // shop
 Route::get('/', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/products/{product:slug}', [ShopController::class, 'show'])->name('shop.show');
 
-Route::get('/dashboard', fn () => redirect()->route('shop.index'))
-    ->middleware('auth')
-    ->name('dashboard');
+Route::get('/dashboard', function () {
+        /** @var User $user */
+    $user = Auth::user();
+    return $user->isAdmin()
+        ? redirect()->route('admin.dashboard')
+        : redirect()->route('shop.index');
+})->middleware('auth')->name('dashboard');
 
 // Cart
 Route::middleware('auth')->prefix('cart')->name('cart.')->group(function () {
@@ -54,6 +61,7 @@ Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+        Route::get('/dashboard', DashboardController::class)->name('dashboard');
         Route::resource('categories', CategoryController::class)->except('show');
         Route::resource('products', ProductController::class)->except('show');
         Route::delete('product-images/{image}', [ProductImageController::class, 'destroy'])
