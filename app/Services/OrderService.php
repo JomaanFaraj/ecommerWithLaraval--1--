@@ -8,7 +8,9 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use App\Notifications\OrderStatusChanged;
+use App\Notifications\ProductOutOfStock;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -18,7 +20,8 @@ class OrderService
 
     public function placeOrder(User $user, array $shipping): Order
     {
-        return DB::transaction(function () use ($user, $shipping) {
+        $soldOut = [];
+        $order = DB::transaction(function () use ($user, $shipping, &$soldOut) {
             $cart = $this->carts->getCart($user);
             $cartItems = $cart->items()->get();
 
@@ -83,6 +86,10 @@ class OrderService
                 ]);
 
                 $product->decrement('stock', $line['quantity']);
+
+                if ($product->stock <= 0) {      // ← جديد
+                    $soldOut[] = $product;
+                }
             }
 
             $cart->items()->delete();
@@ -91,6 +98,17 @@ class OrderService
 
             return $order;
         });
+
+        // بعد نجاح الـ transaction
+        if ($soldOut !== []) {
+            $admins = User::where('role', 'admin')->get();
+
+            foreach ($soldOut as $product) {
+                Notification::send($admins, new ProductOutOfStock($product));
+            }
+        }
+
+        return $order;
     }
 
     private function generateNumber(): string

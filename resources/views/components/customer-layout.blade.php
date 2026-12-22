@@ -1,5 +1,9 @@
 @props(['title' => null])
 
+@php
+    $isAdmin = auth()->user()?->isAdmin() ?? false;
+@endphp
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
@@ -31,6 +35,7 @@
                 <div class="relative">
                     <input type="search" name="q" value="{{ request('q') }}" placeholder="ابحث عن منتج..."
                         class="input py-2 pe-4 ps-11">
+
                     <button type="submit" aria-label="بحث"
                         class="absolute start-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-slate-400 transition hover:bg-brand-50 hover:text-brand-600">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -43,32 +48,44 @@
 
             <div class="ms-auto flex items-center gap-2">
 
-                {{-- السلة:  --}}
-                <a href="{{ route('cart.index') }}" class="btn btn-secondary btn-sm relative" aria-label="السلة">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                            d="M3 3h2l2.5 12h10L21 7H6M10 20a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z" />
-                    </svg>
-                    <span class="hidden sm:inline">السلة</span>
+                {{-- السلة: تظهر للعميل والزائر فقط --}}
+                @unless ($isAdmin)
+                    <a href="{{ route('cart.index') }}" class="btn btn-secondary btn-sm relative" aria-label="السلة">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                d="M3 3h2l2.5 12h10L21 7H6M10 20a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z" />
+                        </svg>
 
-                    @if ($cartCount > 0)
-                        <span
-                            class="absolute -top-2 -end-2 grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1 text-[11px] font-bold text-white">
-                            {{ $cartCount > 99 ? '99+' : $cartCount }}
-                        </span>
-                    @endif
-                </a>
+                        <span class="hidden sm:inline">السلة</span>
+
+                        @if ($cartCount > 0)
+                            <span
+                                class="absolute -top-2 -end-2 grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1 text-[11px] font-bold text-white">
+                                {{ $cartCount > 99 ? '99+' : $cartCount }}
+                            </span>
+                        @endif
+                    </a>
+                @endunless
 
                 {{-- الحساب (شاشات كبيرة) --}}
                 <div class="hidden items-center gap-2 md:flex">
                     @auth
                         <x-notification-bell />
-                        <a href="{{ route('orders.index') }}" class="btn btn-secondary btn-sm">طلباتي</a>
-                        @if (auth()->user()->isAdmin())
-                            <a href="{{ route('admin.products.index') }}" class="btn btn-secondary btn-sm">لوحة الإدارة</a>
+
+                        @if ($isAdmin)
+                            <a href="{{ route('admin.products.index') }}" class="btn btn-secondary btn-sm">
+                                لوحة الإدارة
+                            </a>
+                        @else
+                            <a href="{{ route('orders.index') }}" class="btn btn-secondary btn-sm">
+                                طلباتي
+                            </a>
                         @endif
 
-                        <span class="px-2 text-sm font-bold text-slate-700">{{ auth()->user()->name }}</span>
+                        <span class="px-2 text-sm font-bold text-slate-700">
+                            {{ auth()->user()->name }}
+                        </span>
+
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="btn btn-secondary btn-sm">خروج</button>
@@ -99,12 +116,22 @@
 
             <div class="flex flex-col gap-2">
                 @auth
-                    <p class="px-1 text-sm font-bold text-slate-700">{{ auth()->user()->name }}</p>
+                    <p class="px-1 text-sm font-bold text-slate-700">
+                        {{ auth()->user()->name }}
+                    </p>
+
                     <x-notification-bell />
-                    <a href="{{ route('orders.index') }}" class="btn btn-secondary">طلباتي</a>
-                    @if (auth()->user()->isAdmin())
-                        <a href="{{ route('admin.products.index') }}" class="btn btn-secondary">لوحة الإدارة</a>
+
+                    @if ($isAdmin)
+                        <a href="{{ route('admin.products.index') }}" class="btn btn-secondary">
+                            لوحة الإدارة
+                        </a>
+                    @else
+                        <a href="{{ route('orders.index') }}" class="btn btn-secondary">
+                            طلباتي
+                        </a>
                     @endif
+
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="btn btn-secondary w-full">خروج</button>
