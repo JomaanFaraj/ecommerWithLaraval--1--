@@ -1,5 +1,6 @@
-<x-customer-layout title="الإشعارات">
+@php $layout = auth()->user()->isAdmin() ? 'admin-layout' : 'customer-layout'; @endphp
 
+<x-dynamic-component :component="$layout" title="الإشعارات">
     <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-3xl font-extrabold text-slate-900">الإشعارات</h1>
 
@@ -39,4 +40,4 @@
         @endif
     @endif
 
-</x-customer-layout>
+</x-dynamic-component>

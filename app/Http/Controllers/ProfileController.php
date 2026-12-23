@@ -7,8 +7,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\View\View;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
@@ -24,7 +24,8 @@ class ProfileController extends Controller
 
     /**
      * Update the user's profile information.
-     */ public function update(ProfileUpdateRequest $request): RedirectResponse
+     */
+    public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $user = $request->user();
         $data = $request->safe()->except('avatar');
@@ -65,6 +66,7 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        abort_if($request->user()->isAdmin(), 403);
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);
