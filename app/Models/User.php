@@ -45,4 +45,13 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Order::class);
     }
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar ? asset('storage/' . $this->avatar) : null;
+    }
+
+    public function initial(): string
+    {
+        return mb_substr($this->name, 0, 1);
+    }
 }

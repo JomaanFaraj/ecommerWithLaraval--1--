@@ -73,16 +73,22 @@
                             </a>
                         @else
                             <a href="{{ route('orders.index') }}" class="btn btn-secondary btn-sm">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                                </svg>
                                 طلباتي
                             </a>
                         @endif
 
-                        <span class="px-2 text-sm font-bold text-slate-700">
+                        <a href="{{ route('profile.edit') }}"
+                            class="flex items-center gap-2 px-2 text-sm font-bold text-slate-700 hover:text-brand-600">
+                            <x-avatar :user="auth()->user()" />
                             {{ auth()->user()->name }}
-                        </span>
+                        </a>
 
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
+                        <form method="POST" action="{{ route('logout') }}"
+                            onsubmit="sessionStorage.removeItem('hide-verify-banner')"> @csrf
                             <button type="submit" class="btn btn-secondary btn-sm">خروج</button>
                         </form>
                     @else
@@ -111,9 +117,11 @@
 
             <div class="flex flex-col gap-2">
                 @auth
-                    <p class="px-1 text-sm font-bold text-slate-700">
+                    <a href="{{ route('profile.edit') }}"
+                        class="flex items-center gap-2 px-2 text-sm font-bold text-slate-700 hover:text-brand-600">
+                        <x-avatar :user="auth()->user()" />
                         {{ auth()->user()->name }}
-                    </p>
+                    </a>
 
                     <x-notification-bell />
 
@@ -122,13 +130,17 @@
                             لوحة الإدارة
                         </a>
                     @else
-                        <a href="{{ route('orders.index') }}" class="btn btn-secondary">
+                        <a href="{{ route('orders.index') }}" class="btn btn-secondary btn-sm">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                            </svg>
                             طلباتي
                         </a>
                     @endif
 
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
+                    <form method="POST" action="{{ route('logout') }}"
+                        onsubmit="sessionStorage.removeItem('hide-verify-banner')"> @csrf
                         <button type="submit" class="btn btn-secondary w-full">خروج</button>
                     </form>
                 @else
@@ -138,22 +150,42 @@
             </div>
         </div>
     </header>
+{{-- تنبيه تفعيل البريد (للعميل غير المتحقق فقط) --}}
+@auth
+    @unless ($isAdmin || auth()->user()->hasVerifiedEmail())
+        <div x-data="{ show: !sessionStorage.getItem('hide-verify-banner') }" x-show="show" x-cloak
+            class="relative border-b border-amber-200 bg-amber-50 px-10 py-2 text-center text-sm font-semibold text-amber-800">
 
-    {{-- ===== المحتوى ===== --}}
-    <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-        <x-flash />
-        {{ $slot }}
-    </main>
+            فعّل بريدك لتتمكن من إتمام الطلبات.
 
-    {{-- ===== Footer ===== --}}
-    <footer class="border-t border-slate-200 bg-white">
-        <div
-            class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-            <p class="font-bold text-slate-800">{{ config('app.name') }}</p>
-            <p>© {{ date('Y') }} {{ config('app.name') }}. جميع الحقوق محفوظة.</p>
+            <form method="POST" action="{{ route('verification.send') }}" class="inline">
+                @csrf
+                <button type="submit" class="font-bold underline">إعادة إرسال الرابط</button>
+            </form>
+
+            <button type="button" aria-label="إغلاق"
+                @click="show = false; sessionStorage.setItem('hide-verify-banner', '1')"
+                class="absolute end-3 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-amber-700 transition hover:bg-amber-100">
+                ✕
+            </button>
         </div>
-    </footer>
+    @endunless
+@endauth
+        {{-- ===== المحتوى ===== --}}
+        <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+            <x-flash />
+            {{ $slot }}
+        </main>
 
-</body>
+        {{-- ===== Footer ===== --}}
+        <footer class="border-t border-slate-200 bg-white">
+            <div
+                class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+                <p class="font-bold text-slate-800">{{ config('app.name') }}</p>
+                <p>© {{ date('Y') }} {{ config('app.name') }}. جميع الحقوق محفوظة.</p>
+            </div>
+        </footer>
 
-</html>
+    </body>
+
+    </html>
