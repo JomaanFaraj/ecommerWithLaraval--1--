@@ -66,12 +66,19 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        abort_if($request->user()->isAdmin(), 403);
+        $user = $request->user();
+
+        abort_if($user->isAdmin(), 403);
+
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);
 
-        $user = $request->user();
+        if ($user->orders()->exists()) {
+            return back()->withErrors([
+                'password' => 'لا يمكن حذف حسابك لأن لديك طلبات مسجّلة. تواصل مع الدعم لإغلاق الحساب.',
+            ], 'userDeletion');
+        }
 
         Auth::logout();
 
