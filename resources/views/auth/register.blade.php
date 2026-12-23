@@ -1,52 +1,48 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
+<x-auth-layout title="إنشاء حساب" heading="أنشئ حسابك" subheading="ثوانٍ قليلة وتبدأ التسوق.">
+
+    <form method="POST" action="{{ route('register') }}" class="space-y-5"
+          x-data="{ sending: false }" @submit="sending = true">
         @csrf
 
-        <!-- Name -->
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+            <label for="name" class="label">الاسم</label>
+            <input type="text" name="name" id="name" autofocus autocomplete="name"
+                   value="{{ old('name') }}"
+                   class="input @error('name') input-error @enderror">
+            @error('name') <p class="field-error">{{ $message }}</p> @enderror
         </div>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div>
+            <label for="email" class="label">البريد الإلكتروني</label>
+            <input type="email" name="email" id="email" dir="ltr" autocomplete="username"
+                   value="{{ old('email') }}" placeholder="name@example.com"
+                   class="input @error('email') input-error @enderror">
+            @error('email') <p class="field-error">{{ $message }}</p> @enderror
+            <p class="field-hint">سنرسل رابط تأكيد إلى هذا البريد، فاستخدم بريداً حقيقياً.</p>
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div>
+            <label for="password" class="label">كلمة المرور</label>
+            <input type="password" name="password" id="password" dir="ltr" autocomplete="new-password"
+                   class="input @error('password') input-error @enderror">
+            @error('password') <p class="field-error">{{ $message }}</p> @enderror
         </div>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        <div>
+            <label for="password_confirmation" class="label">تأكيد كلمة المرور</label>
+            <input type="password" name="password_confirmation" id="password_confirmation" dir="ltr"
+                   autocomplete="new-password" class="input">
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
+        <button type="submit" class="btn btn-primary w-full" :disabled="sending">
+            <span x-show="! sending">إنشاء الحساب</span>
+            <span x-show="sending" x-cloak>جارٍ الإنشاء...</span>
+        </button>
     </form>
-</x-guest-layout>
+
+    <p class="mt-8 text-center text-sm text-slate-500">
+        لديك حساب بالفعل؟
+        <a href="{{ route('login') }}" class="font-bold text-brand-600 hover:underline">سجّل الدخول</a>
+    </p>
+
+</x-auth-layout>

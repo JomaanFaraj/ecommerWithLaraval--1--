@@ -22,14 +22,9 @@
         <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
 
             {{-- الشعار --}}
-            <a href="{{ route('shop.index') }}"
-                class="flex shrink-0 items-center gap-2 text-xl font-extrabold text-slate-900">
-                <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white">
-                    {{ mb_substr(config('app.name'), 0, 1) }}
-                </span>
-                {{ config('app.name') }}
+            <a href="{{ route('shop.index') }}" class="shrink-0 text-slate-900">
+                <x-application-logo />
             </a>
-
             {{-- البحث (يظهر على الشاشات المتوسطة فما فوق) --}}
             <form action="{{ route('shop.index') }}" method="GET" class="hidden flex-1 md:block md:max-w-md">
                 <div class="relative">
