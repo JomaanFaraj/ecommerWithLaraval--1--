@@ -118,7 +118,7 @@
     <div class="card p-6 sm:p-8"
          x-data="{
              files: [],
-             max: 5,
+             max: {{ $isEdit ? max(0, 5 - $product->images->count()) : 5 }},
              add(event) {
                  const incoming = Array.from(event.target.files);
                  for (const file of incoming) {

@@ -24,15 +24,15 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
 
         ]);
-        User::factory()->create([
-            'name' => 'customer',
-            'email' => 'customer@example.com',
-            'password' => Hash::make('123456789'),
+        // User::factory()->create([
+        //     'name' => 'customer',
+        //     'email' => 'customer@example.com',
+        //     'password' => Hash::make('123456789'),
 
-        ]);
+        // ]);
 
         $this->call([
-            ProductSeeder::class,
+            // ProductSeeder::class,
         ]);
     }
 }

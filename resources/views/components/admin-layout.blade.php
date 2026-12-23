@@ -41,7 +41,16 @@
                 </x-admin-nav-link>
 
                 <p class="px-4 pb-2 pt-4 text-xs font-bold text-slate-400">المبيعات</p>
+                <x-admin-nav-link :href="route('admin.customers.index')" :active="request()->routeIs('admin.customers.*')">
 
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m16 0v-2a4 4 0 00-3-3.87M10 11a4 4 0 100-8 4 4 0 000 8zm10-4a4 4 0 11-2 3.87" />
+                    </svg>
+
+                    العملاء
+
+                </x-admin-nav-link>
                 <x-admin-nav-link :href="route('admin.orders.index')" :active="request()->routeIs('admin.orders.*')">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"

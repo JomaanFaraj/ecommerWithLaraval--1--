@@ -5,6 +5,7 @@ namespace App\Http\Requests\Admin;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class ProductRequest extends FormRequest
 {
@@ -150,6 +151,33 @@ class ProductRequest extends FormRequest
             'stock' => 'المخزون',
             'is_active' => 'حالة المنتج',
             'images' => 'الصور',
+        ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator) {
+                $product = $this->route('product');
+
+                if (! $product) {
+                    return; // إنشاء جديد: قاعدة max:5 تكفي
+                }
+
+                $existing = $product->images()->count();
+                $incoming = count($this->file('images', []));
+
+                if ($existing + $incoming > 5) {
+                    $remaining = max(0, 5 - $existing);
+
+                    $validator->errors()->add(
+                        'images',
+                        $remaining === 0
+                            ? 'وصل المنتج للحد الأقصى (5 صور). احذف صورة قبل إضافة غيرها.'
+                            : "يمكنك إضافة {$remaining} صور فقط، فالمنتج عنده {$existing} حالياً."
+                    );
+                }
+            },
         ];
     }
 }

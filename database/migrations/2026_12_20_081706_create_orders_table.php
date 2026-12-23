@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('number')->unique();
 
             // حالة الطلب
-            $table->string('status')->default('Pending');
+            $table->string('status')->default('pending');
 
             // إجمالي قيمة الطلب
             $table->decimal('total', 12, 2);

@@ -6,11 +6,14 @@ use App\Enums\OrderStatus;
 use App\Events\OrderPlaced;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\ProductImage;
 use App\Models\User;
 use App\Services\CartService;
 use App\Services\OrderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -119,5 +122,29 @@ class OrderFlowTest extends TestCase
         $this->actingAs($user)
             ->get(route('checkout.create'))
             ->assertOk();
+    }
+
+    public function test_cannot_exceed_five_images_when_updating_product(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::factory()->admin()->create();
+        $product = Product::factory()->create();
+        ProductImage::factory()->count(5)->for($product)->create();
+
+        $this->actingAs($admin)
+            ->put(route('admin.products.update', $product), [
+                'category_id' => $product->category_id,
+                'name' => $product->name,
+                'slug' => $product->slug,
+                'description' => 'x',
+                'price' => 10,
+                'stock' => 1,
+                'is_active' => 1,
+                'images' => [UploadedFile::fake()->image('a.jpg')],
+            ])
+            ->assertSessionHasErrors('images');
+
+        $this->assertSame(5, $product->images()->count());
     }
 }
