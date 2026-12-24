@@ -25,7 +25,7 @@ class CheckoutController extends Controller
             return redirect()->route('cart.index');
         }
 
-        $total = $items->sum(fn ($i) => $i->quantity * (float) $i->product->price);
+        $total = $this->carts->total($items);
 
         return view('checkout.create', compact('items', 'total'));
     }

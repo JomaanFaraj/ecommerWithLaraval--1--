@@ -21,7 +21,7 @@ class CartController extends Controller
             ->with(['product.primaryImage'])
             ->get();
 
-        $total = $items->sum(fn ($item) => $item->quantity * (float) $item->product->price);
+        $total = $this->cart->total($items);
 
         return view('cart.index', compact('items', 'total'));
     }

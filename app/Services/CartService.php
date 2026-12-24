@@ -6,6 +6,8 @@ use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Product;
 use App\Models\User;
+use App\Support\Money;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
 class CartService
@@ -78,5 +80,13 @@ class CartService
                 'cart' => "المتوفر من «{$product->name}» هو {$product->stock} فقط.",
             ]);
         }
+    }
+
+    public function total(Collection $items): string
+    {
+        return $items->reduce(
+            fn (string $carry, CartItem $item) => Money::add($carry, $item->lineTotal()),
+            '0.00'
+        );
     }
 }

@@ -1,3 +1,4 @@
+
 <x-customer-layout title="إتمام الطلب">
 
     <h1 class="mb-6 text-3xl font-extrabold text-slate-900">إتمام الطلب</h1>
@@ -11,9 +12,8 @@
     <div class="grid gap-6 lg:grid-cols-3">
 
         {{-- بيانات التوصيل --}}
-        <form action="{{ route('checkout.store') }}" method="POST"
-              class="card space-y-6 p-6 sm:p-8 lg:col-span-2"
-              x-data="{ sending: false }" @submit="sending = true">
+        <form action="{{ route('checkout.store') }}" method="POST" class="card space-y-6 p-6 sm:p-8 lg:col-span-2"
+            x-data="{ sending: false }" @submit="sending = true">
             @csrf
 
             <h2 class="text-lg font-bold text-slate-900">بيانات التوصيل</h2>
@@ -21,32 +21,38 @@
             <div>
                 <label for="shipping_name" class="label">اسم المستلم <span class="text-red-500">*</span></label>
                 <input type="text" name="shipping_name" id="shipping_name" autofocus
-                       value="{{ old('shipping_name', auth()->user()->name) }}"
-                       class="input @error('shipping_name') input-error @enderror">
-                @error('shipping_name') <p class="field-error">{{ $message }}</p> @enderror
+                    value="{{ old('shipping_name', auth()->user()->name) }}"
+                    class="input @error('shipping_name') input-error @enderror">
+                @error('shipping_name')
+                    <p class="field-error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="shipping_phone" class="label">رقم الهاتف <span class="text-red-500">*</span></label>
                 <input type="tel" name="shipping_phone" id="shipping_phone" dir="ltr"
-                       value="{{ old('shipping_phone') }}" placeholder="+967 7xx xxx xxx"
-                       class="input @error('shipping_phone') input-error @enderror">
-                @error('shipping_phone') <p class="field-error">{{ $message }}</p> @enderror
+                    value="{{ old('shipping_phone') }}" placeholder="+967 7xx xxx xxx"
+                    class="input @error('shipping_phone') input-error @enderror">
+                @error('shipping_phone')
+                    <p class="field-error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="shipping_address" class="label">العنوان <span class="text-red-500">*</span></label>
-                <textarea name="shipping_address" id="shipping_address" rows="3"
-                          placeholder="المدينة، الحي، الشارع، أقرب معلم"
-                          class="input @error('shipping_address') input-error @enderror">{{ old('shipping_address') }}</textarea>
-                @error('shipping_address') <p class="field-error">{{ $message }}</p> @enderror
+                <textarea name="shipping_address" id="shipping_address" rows="3" placeholder="المدينة، الحي، الشارع، أقرب معلم"
+                    class="input @error('shipping_address') input-error @enderror">{{ old('shipping_address') }}</textarea>
+                @error('shipping_address')
+                    <p class="field-error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="notes" class="label">ملاحظات (اختياري)</label>
-                <textarea name="notes" id="notes" rows="2"
-                          class="input @error('notes') input-error @enderror">{{ old('notes') }}</textarea>
-                @error('notes') <p class="field-error">{{ $message }}</p> @enderror
+                <textarea name="notes" id="notes" rows="2" class="input @error('notes') input-error @enderror">{{ old('notes') }}</textarea>
+                @error('notes')
+                    <p class="field-error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row">
@@ -71,8 +77,7 @@
                                 <span class="text-slate-400">× {{ $item->quantity }}</span>
                             </span>
                             <span class="shrink-0 font-bold text-slate-900">
-                                {{ number_format($item->quantity * (float) $item->product->price, 2) }}
-                            </span>
+                                {{ App\Support\Money::format($item->lineTotal()) }} </span>
                         </li>
                     @endforeach
                 </ul>
@@ -80,8 +85,8 @@
                 <div class="flex items-center justify-between border-t border-slate-100 pt-4">
                     <span class="font-bold text-slate-900">الإجمالي</span>
                     <span class="text-2xl font-extrabold text-brand-600">
-                        {{ number_format($total, 2) }}
-                        <span class="text-sm font-medium text-slate-400">{{ config('app.currency') }}</span>
+                        {{ App\Support\Money::format($total) }} <span
+                            class="text-sm font-medium text-slate-400">{{ config('app.currency') }}</span>
                     </span>
                 </div>
 

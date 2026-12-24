@@ -35,21 +35,21 @@
                                 <p class="truncate font-bold text-slate-900">{{ $item->product_name }}</p>
                                 <p class="mt-1 text-sm text-slate-500">
                                     {{ number_format((float) $item->price, 2) }} × {{ $item->quantity }}
-                                    @if (! $item->product_id)
-                                        <span class="ms-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs">منتج محذوف</span>
+                                    @if (!$item->product_id)
+                                        <span class="ms-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs">منتج
+                                            محذوف</span>
                                     @endif
                                 </p>
                             </div>
                             <p class="shrink-0 font-extrabold text-slate-900">
-                                {{ number_format($item->quantity * (float) $item->price, 2) }}
-                            </p>
+                                {{ App\Support\Money::format($item->lineTotal()) }} </p>
                         </li>
                     @endforeach
                 </ul>
                 <div class="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-6 py-4">
                     <span class="font-bold text-slate-900">الإجمالي</span>
                     <span class="text-2xl font-extrabold text-brand-600">
-                        {{ number_format((float) $order->total, 2) }}
+                        {{ App\Support\Money::format($order->total) }}
                         <span class="text-sm font-medium text-slate-400">{{ config('app.currency') }}</span>
                     </span>
                 </div>
@@ -70,7 +70,7 @@
                     </p>
                 @else
                     <form action="{{ route('admin.orders.status', $order) }}" method="POST" class="space-y-3"
-                          x-data="{ status: '{{ $next[0]->value }}' }">
+                        x-data="{ status: '{{ $next[0]->value }}' }">
                         @csrf
                         @method('PATCH')
 
@@ -85,7 +85,7 @@
                         </p>
 
                         <button type="submit" class="btn btn-primary w-full"
-                                @click="if (status === 'cancelled' && ! confirm('تأكيد إلغاء الطلب؟')) $event.preventDefault()">
+                            @click="if (status === 'cancelled' && ! confirm('تأكيد إلغاء الطلب؟')) $event.preventDefault()">
                             حفظ الحالة
                         </button>
                     </form>

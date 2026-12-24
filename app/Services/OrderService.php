@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Models\User;
 use App\Notifications\OrderStatusChanged;
 use App\Notifications\ProductOutOfStock;
+use App\Support\Money;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
@@ -38,7 +39,7 @@ class OrderService
                 ->get()
                 ->keyBy('id');
 
-            $total = 0;
+            $total = '0.00';
             $lines = [];
 
             foreach ($cartItems as $item) {
@@ -56,7 +57,7 @@ class OrderService
                     ]);
                 }
 
-                $total += $item->quantity * (float) $product->price;
+                $total = Money::add($total, Money::mul($product->price, $item->quantity));
 
                 $lines[] = [
                     'product' => $product,
@@ -68,7 +69,7 @@ class OrderService
                 'user_id' => $user->id,
                 'number' => $this->generateNumber(),
                 'status' => OrderStatus::Pending,
-                'total' => round($total, 2),
+                'total' => $total,
                 'shipping_name' => $shipping['shipping_name'],
                 'shipping_phone' => $shipping['shipping_phone'],
                 'shipping_address' => $shipping['shipping_address'],

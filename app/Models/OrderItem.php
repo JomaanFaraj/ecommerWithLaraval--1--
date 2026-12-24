@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Money;
 use Illuminate\Database\Eloquent\Model;
 
 class OrderItem extends Model
@@ -21,5 +22,10 @@ class OrderItem extends Model
     public function product()
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function lineTotal(): string
+    {
+        return Money::mul($this->price, $this->quantity);
     }
 }

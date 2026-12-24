@@ -1,3 +1,4 @@
+
 <x-customer-layout title="السلة">
 
     <h1 class="mb-6 text-3xl font-extrabold text-slate-900">سلة التسوق</h1>
@@ -22,7 +23,6 @@
                 @foreach ($items as $item)
                     @php
                         $product = $item->product;
-                        $lineTotal = $item->quantity * (float) $product->price;
                     @endphp
 
                     <div class="card flex gap-4 p-4">
@@ -73,7 +73,7 @@
                                 </form>
 
                                 <p class="font-extrabold text-slate-900">
-                                    {{ number_format($lineTotal, 2) }}
+                                    {{ App\Support\Money::format($item->lineTotal()) }}
                                     <span
                                         class="text-xs font-medium text-slate-400">{{ config('app.currency') }}</span>
                                 </p>
@@ -96,7 +96,7 @@
                     <div class="flex items-center justify-between border-t border-slate-100 pt-4">
                         <span class="font-bold text-slate-900">الإجمالي</span>
                         <span class="text-2xl font-extrabold text-brand-600">
-                            {{ number_format($total, 2) }}
+                            {{ App\Support\Money::format($total) }}
                             <span class="text-sm font-medium text-slate-400">{{ config('app.currency') }}</span>
                         </span>
                     </div>

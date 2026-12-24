@@ -34,8 +34,7 @@
                             </p>
                         </div>
                         <p class="shrink-0 font-extrabold text-slate-900">
-                            {{ number_format($item->quantity * (float) $item->price, 2) }}
-                        </p>
+                            {{ App\Support\Money::format($item->lineTotal()) }} </p>
                     </li>
                 @endforeach
             </ul>
@@ -43,7 +42,7 @@
             <div class="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-6 py-4">
                 <span class="font-bold text-slate-900">الإجمالي</span>
                 <span class="text-2xl font-extrabold text-brand-600">
-                    {{ number_format((float) $order->total, 2) }}
+                    {{ App\Support\Money::format($order->total) }}
                     <span class="text-sm font-medium text-slate-400">{{ config('app.currency') }}</span>
                 </span>
             </div>
