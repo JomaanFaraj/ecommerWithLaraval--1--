@@ -52,7 +52,7 @@
             <h1 class="mt-3 text-3xl font-extrabold text-slate-900">{{ $product->name }}</h1>
 
             <p class="mt-4 text-3xl font-extrabold text-brand-600">
-                {{ number_format((float) $product->price, 2) }}
+               {{ number_format((float) $product->price, 2) }} <p>ر.ي</p>
                 <span class="text-base font-medium text-slate-400">{{ config('app.currency') }}</span>
             </p>
                 {{-- السلة --}}

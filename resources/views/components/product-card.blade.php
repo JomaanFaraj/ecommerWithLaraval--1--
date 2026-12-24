@@ -22,10 +22,10 @@
 
     <div class="flex flex-1 flex-col gap-1 p-4">
         <span class="text-xs font-bold text-brand-600">{{ $product->category->name }}</span>
-        <h3 class="line-clamp-2 font-bold text-slate-900">{{ $product->name }}</h3>
+        <h3 class="line-clamp-2 font-bold text-slate-900">{{ $product->name }} </h3>
 
         <p class="mt-auto pt-2 text-lg font-extrabold text-slate-900">
-            {{ number_format((float) $product->price, 2) }}
+            {{ number_format((float) $product->price, 2) }} 
             <span class="text-xs font-medium text-slate-400">{{ config('app.currency') }}</span>
         </p>
     </div>

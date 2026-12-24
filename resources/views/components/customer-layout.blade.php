@@ -77,8 +77,7 @@
                             </span>
                             <svg class="hidden h-4 w-4 text-slate-400 md:block" fill="none" stroke="currentColor"
                                 viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 9l-7 7-7-7" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
                         </button>
 
@@ -151,7 +150,7 @@
     {{-- تنبيه تفعيل البريد (للعميل غير المتحقق فقط) --}}
     @auth
         @unless ($isAdmin || auth()->user()->hasVerifiedEmail())
-            <div x-data="{ show: ! sessionStorage.getItem('hide-verify-banner') }" x-show="show" x-cloak
+            <div x-data="{ show: !sessionStorage.getItem('hide-verify-banner') }" x-show="show" x-cloak
                 class="relative border-b border-amber-200 bg-amber-50 px-10 py-2 text-center text-sm font-semibold text-amber-800">
 
                 فعّل بريدك لتتمكن من إتمام الطلبات.
@@ -176,12 +175,20 @@
         {{ $slot }}
     </main>
 
+
     {{-- ===== Footer ===== --}}
-    <footer class="border-t border-slate-200 bg-white">
+    <footer class="mt-auto border-t border-slate-200 bg-white">
         <div
-            class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-            <p class="font-bold text-slate-800">{{ config('app.name') }}</p>
-            <p>© {{ date('Y') }} {{ config('app.name') }}. جميع الحقوق محفوظة.</p>
+            class="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+
+            <p class="font-bold text-slate-800">
+                {{ config('app.name') }}
+            </p>
+
+            <p>
+                © {{ date('Y') }} {{ config('app.name') }}. جميع الحقوق محفوظة.
+            </p>
+
         </div>
     </footer>
 
