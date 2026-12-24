@@ -21,5 +21,6 @@ class MoneyTest extends TestCase
     public function test_large_amounts_stay_exact(): void
     {
         $this->assertSame('9999999999.99', Money::add('9999999999.98', '0.01'));
+        th
     }
 }
