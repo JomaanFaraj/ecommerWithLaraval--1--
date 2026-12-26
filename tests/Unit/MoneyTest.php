@@ -21,6 +21,13 @@ class MoneyTest extends TestCase
     public function test_large_amounts_stay_exact(): void
     {
         $this->assertSame('9999999999.99', Money::add('9999999999.98', '0.01'));
+    }
 
+    public function test_percent_and_compare(): void
+    {
+        $this->assertSame('100.00', Money::percent('1000.00', 10));
+        $this->assertSame('3.33', Money::percent('33.33', 10));
+        $this->assertSame(-1, Money::compare('99.99', '100.00'));
+        $this->assertSame('300.00', Money::min('500.00', '300.00'));
     }
 }
