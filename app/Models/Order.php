@@ -19,6 +19,8 @@ class Order extends Model
         'shipping_phone',
         'shipping_address',
         'notes',
+        'coupon_code',
+        'discount',
     ];
 
     protected function casts(): array
@@ -26,6 +28,7 @@ class Order extends Model
         return [
             'total' => 'decimal:2',
             'status' => OrderStatus::class,
+            'discount' => 'decimal:2',
         ];
     }
 
