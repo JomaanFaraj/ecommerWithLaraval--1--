@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
@@ -50,6 +51,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order:number}', [OrderController::class, 'show'])->name('orders.show');
+});
+
+// coupon
+Route::middleware('auth')->group(function () {
+    Route::post('/coupon', [CouponController::class, 'store'])->name('coupon.store');
+    Route::delete('/coupon', [CouponController::class, 'destroy'])->name('coupon.destroy');
 });
 
 Route::middleware('auth')->group(function () {

@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\CartItem;
 use App\Models\Product;
 use App\Services\CartService;
+use App\Services\CouponService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CartController extends Controller
 {
-    public function __construct(private CartService $cart) {}
+    public function __construct(private CartService $cart, private CouponService $coupons) {}
 
     public function index(Request $request): View
     {
@@ -21,9 +22,11 @@ class CartController extends Controller
             ->with(['product.primaryImage'])
             ->get();
 
-        $total = $this->cart->total($items);
+        $subtotal = $this->cart->total($items);
+        $summary = $this->coupons->summarize(session('coupon_code'), $subtotal);
 
-        return view('cart.index', compact('items', 'total'));
+        return view('cart.index', compact('items', 'subtotal', 'summary'));
+
     }
 
     public function store(Request $request, Product $product): RedirectResponse

@@ -1,4 +1,3 @@
-
 <x-customer-layout title="السلة">
 
     <h1 class="mb-6 text-3xl font-extrabold text-slate-900">سلة التسوق</h1>
@@ -93,15 +92,42 @@
                         <span class="font-bold">{{ $items->sum('quantity') }}</span>
                     </div>
 
+                    {{-- كوبون الخصم --}}
+                    @if ($summary['coupon'])
+                        <div class="flex items-center justify-between rounded-xl bg-emerald-50 p-3 text-sm">
+                            <span class="font-bold text-emerald-700">{{ $summary['coupon']->code }}</span>
+                            <form method="POST" action="{{ route('coupon.destroy') }}">
+                                @csrf
+                                @method('DELETE')
+                                <button class="text-xs font-bold text-red-600 hover:underline">إزالة</button>
+                            </form>
+                        </div>
+                        <div class="flex justify-between text-sm text-emerald-700">
+                            <span>الخصم</span>
+                            <span>
+                                - {{ App\Support\Money::format($summary['discount']) }}
+                                {{ config('app.currency') }}
+                            </span>
+                        </div>
+                    @else
+                        <form method="POST" action="{{ route('coupon.store') }}" class="flex gap-2">
+                            @csrf
+                            <input type="text" name="code" placeholder="كود الخصم" dir="ltr" class="input py-2">
+                            <button type="submit" class="btn btn-secondary btn-sm">تطبيق</button>
+                        </form>
+                        @error('coupon')
+                            <p class="field-error">{{ $message }}</p>
+                        @enderror
+                    @endif
+
                     <div class="flex items-center justify-between border-t border-slate-100 pt-4">
                         <span class="font-bold text-slate-900">الإجمالي</span>
                         <span class="text-2xl font-extrabold text-brand-600">
-                            {{ App\Support\Money::format($total) }}
+                            {{ App\Support\Money::format($summary['total']) }}
                             <span class="text-sm font-medium text-slate-400">{{ config('app.currency') }}</span>
                         </span>
                     </div>
 
-                    {{-- نفعّله في مرحلة الطلبات --}}
                     <a href="{{ route('checkout.create') }}" class="btn btn-primary w-full">إتمام الطلب</a>
                     <a href="{{ route('shop.index') }}" class="btn btn-secondary w-full">متابعة التسوق</a>
                 </div>

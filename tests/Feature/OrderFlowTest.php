@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Enums\CouponType;
 use App\Enums\OrderStatus;
 use App\Events\OrderPlaced;
+use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductImage;
@@ -146,5 +148,19 @@ class OrderFlowTest extends TestCase
             ->assertSessionHasErrors('images');
 
         $this->assertSame(5, $product->images()->count());
+    }
+
+    public function test_coupon_is_applied_and_usage_counted(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->create(['stock' => 5, 'price' => 100, 'is_active' => true]);
+        $coupon = Coupon::create(['code' => 'SAVE10', 'type' => CouponType::Percent, 'value' => 10, 'max_uses' => 1]);
+
+        app(CartService::class)->add($user, $product, 2);
+        $order = app(OrderService::class)->placeOrder($user, $this->shipping, 'SAVE10');
+
+        $this->assertSame('20.00', (string) $order->discount);
+        $this->assertSame('180.00', (string) $order->total);
+        $this->assertSame(1, $coupon->fresh()->used_count);
     }
 }

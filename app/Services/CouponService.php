@@ -48,6 +48,30 @@ class CouponService
         return Money::min($raw, $subtotal);
     }
 
+    /**
+     * @return array{coupon: ?Coupon, discount: string, total: string}
+     */
+    public function summarize(?string $code, string $subtotal): array
+    {
+        $coupon = $code ? $this->find($code) : null;
+
+        if ($coupon) {
+            try {
+                $this->validate($coupon, $subtotal);
+            } catch (ValidationException) {
+                $coupon = null; // لم يعد صالحاً (انتهى أو تغيّر المجموع)
+            }
+        }
+
+        $discount = $coupon ? $this->discount($coupon, $subtotal) : '0.00';
+
+        return [
+            'coupon' => $coupon,
+            'discount' => $discount,
+            'total' => Money::sub($subtotal, $discount),
+        ];
+    }
+
     private function fail(string $message): never
     {
         throw ValidationException::withMessages(['coupon' => $message]);

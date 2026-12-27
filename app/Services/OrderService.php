@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\OrderStatus;
 use App\Events\OrderPlaced;
+use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -17,29 +18,30 @@ use Illuminate\Validation\ValidationException;
 
 class OrderService
 {
-    public function __construct(private CartService $carts) {}
+    public function __construct(
+        private CartService $carts,
+        private CouponService $coupons,
+    ) {}
 
-    public function placeOrder(User $user, array $shipping): Order
+    public function placeOrder(User $user, array $shipping, ?string $couponCode = null): Order
     {
         $soldOut = [];
-        $order = DB::transaction(function () use ($user, $shipping, &$soldOut) {
+
+        $order = DB::transaction(function () use ($user, $shipping, $couponCode, &$soldOut) {
             $cart = $this->carts->getCart($user);
             $cartItems = $cart->items()->get();
 
             if ($cartItems->isEmpty()) {
-                throw ValidationException::withMessages([
-                    'cart' => 'سلتك فارغة.',
-                ]);
+                throw ValidationException::withMessages(['cart' => 'سلتك فارغة.']);
             }
 
-            // قفل صفوف المنتجات (بترتيب ثابت لتجنب التعطل المتبادل)
             $products = Product::whereIn('id', $cartItems->pluck('product_id'))
                 ->orderBy('id')
                 ->lockForUpdate()
                 ->get()
                 ->keyBy('id');
 
-            $total = '0.00';
+            $subtotal = '0.00';
             $lines = [];
 
             foreach ($cartItems as $item) {
@@ -57,19 +59,35 @@ class OrderService
                     ]);
                 }
 
-                $total = Money::add($total, Money::mul($product->price, $item->quantity));
+                $subtotal = Money::add($subtotal, Money::mul($product->price, $item->quantity));
 
-                $lines[] = [
-                    'product' => $product,
-                    'quantity' => $item->quantity,
-                ];
+                $lines[] = ['product' => $product, 'quantity' => $item->quantity];
+            }
+
+            // الكوبون: مرة واحدة بعد الحلقة
+            $discount = '0.00';
+            $appliedCode = null;
+
+            if ($couponCode) {
+                $coupon = Coupon::where('code', strtoupper(trim($couponCode)))
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($coupon) {
+                    $this->coupons->validate($coupon, $subtotal);
+                    $discount = $this->coupons->discount($coupon, $subtotal);
+                    $appliedCode = $coupon->code;
+                    $coupon->increment('used_count');
+                }
             }
 
             $order = Order::create([
                 'user_id' => $user->id,
                 'number' => $this->generateNumber(),
                 'status' => OrderStatus::Pending,
-                'total' => $total,
+                'coupon_code' => $appliedCode,
+                'discount' => $discount,
+                'total' => Money::sub($subtotal, $discount),
                 'shipping_name' => $shipping['shipping_name'],
                 'shipping_phone' => $shipping['shipping_phone'],
                 'shipping_address' => $shipping['shipping_address'],
@@ -88,7 +106,7 @@ class OrderService
 
                 $product->decrement('stock', $line['quantity']);
 
-                if ($product->stock <= 0) {      // ← جديد
+                if ($product->stock <= 0) {
                     $soldOut[] = $product;
                 }
             }
@@ -100,7 +118,6 @@ class OrderService
             return $order;
         });
 
-        // بعد نجاح الـ transaction
         if ($soldOut !== []) {
             $admins = User::where('role', 'admin')->get();
 

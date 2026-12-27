@@ -39,12 +39,22 @@
                 @endforeach
             </ul>
 
-            <div class="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-6 py-4">
-                <span class="font-bold text-slate-900">الإجمالي</span>
-                <span class="text-2xl font-extrabold text-brand-600">
-                    {{ App\Support\Money::format($order->total) }}
-                    <span class="text-sm font-medium text-slate-400">{{ config('app.currency') }}</span>
-                </span>
+            <div class="space-y-2 border-t border-slate-100 bg-slate-50 px-6 py-4">
+                @if ($order->coupon_code)
+                    <div class="flex items-center justify-between text-sm text-emerald-700">
+                        <span>كود الخصم <span dir="ltr"
+                                class="font-mono font-bold">{{ $order->coupon_code }}</span></span>
+                        <span>- {{ App\Support\Money::format($order->discount) }}</span>
+                    </div>
+                @endif
+
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900">الإجمالي</span>
+                    <span class="text-2xl font-extrabold text-brand-600">
+                        {{ App\Support\Money::format($order->total) }}
+                        <span class="text-sm font-medium text-slate-400">{{ config('app.currency') }}</span>
+                    </span>
+                </div>
             </div>
         </div>
 

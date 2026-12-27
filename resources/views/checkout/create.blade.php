@@ -1,4 +1,3 @@
-
 <x-customer-layout title="إتمام الطلب">
 
     <h1 class="mb-6 text-3xl font-extrabold text-slate-900">إتمام الطلب</h1>
@@ -77,16 +76,31 @@
                                 <span class="text-slate-400">× {{ $item->quantity }}</span>
                             </span>
                             <span class="shrink-0 font-bold text-slate-900">
-                                {{ App\Support\Money::format($item->lineTotal()) }} </span>
+                                {{ App\Support\Money::format($item->lineTotal()) }}
+                            </span>
                         </li>
                     @endforeach
                 </ul>
 
+                <div class="space-y-2 border-t border-slate-100 pt-4 text-sm">
+                    <div class="flex justify-between text-slate-600">
+                        <span>المجموع</span>
+                        <span>{{ App\Support\Money::format($subtotal) }}</span>
+                    </div>
+
+                    @if ($summary['coupon'])
+                        <div class="flex justify-between text-emerald-700">
+                            <span>الخصم ({{ $summary['coupon']->code }})</span>
+                            <span>- {{ App\Support\Money::format($summary['discount']) }}</span>
+                        </div>
+                    @endif
+                </div>
+
                 <div class="flex items-center justify-between border-t border-slate-100 pt-4">
                     <span class="font-bold text-slate-900">الإجمالي</span>
                     <span class="text-2xl font-extrabold text-brand-600">
-                        {{ App\Support\Money::format($total) }} <span
-                            class="text-sm font-medium text-slate-400">{{ config('app.currency') }}</span>
+                        {{ App\Support\Money::format($summary['total']) }}
+                        <span class="text-sm font-medium text-slate-400">{{ config('app.currency') }}</span>
                     </span>
                 </div>
 
