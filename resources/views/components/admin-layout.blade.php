@@ -62,6 +62,13 @@
                             class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">{{ $pendingOrders }}</span>
                     @endif
                 </x-admin-nav-link>
+                <x-admin-nav-link :href="route('admin.coupons.index')" :active="request()->routeIs('admin.coupons.*')">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M7 7h.01M3 12V5a2 2 0 012-2h7l9 9-9 9-9-9zm0 0" />
+                    </svg>
+                    الكوبونات
+                </x-admin-nav-link>
 
                 <p class="px-4 pb-2 pt-4 text-xs font-bold text-slate-400">الكتالوج</p>
 

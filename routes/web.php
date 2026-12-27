@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\Admin\CouponController as AdminCouponController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
@@ -74,6 +75,7 @@ Route::middleware(['auth', 'admin'])
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
         Route::resource('categories', CategoryController::class)->except('show');
         Route::resource('products', ProductController::class)->except('show');
+        Route::resource('coupons', AdminCouponController::class)->except('show');
         Route::delete('product-images/{image}', [ProductImageController::class, 'destroy'])
             ->name('product-images.destroy');
         Route::patch('product-images/{image}/primary', [ProductImageController::class, 'makePrimary'])
