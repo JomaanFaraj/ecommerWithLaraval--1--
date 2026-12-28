@@ -16,7 +16,6 @@ class Coupon extends Model
         'value',
         'min_order',
         'max_uses',
-        'used_count',
         'expires_at',
         'is_active',
     ];

@@ -134,7 +134,7 @@ class OrderService
         do {
             $number = 'ORD-'.now()->format('Ymd').'-'.Str::upper(Str::random(5));
         } while (Order::where('number', $number)->exists());
-
+ 
         return $number;
     }
 
